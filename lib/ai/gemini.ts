@@ -56,6 +56,33 @@ function stripMarkdownFences(raw: string): string {
   return trimmed;
 }
 
+function extractInteractionText(interaction: {
+  output_text?: string;
+  steps?: Array<{
+    type?: string;
+    content?: Array<{ type?: string; text?: string }>;
+  }>;
+}): string {
+  if (
+    typeof interaction.output_text === "string" &&
+    interaction.output_text.trim()
+  ) {
+    return interaction.output_text.trim();
+  }
+
+  const textParts: string[] = [];
+  for (const step of interaction.steps ?? []) {
+    if (step.type === "model_output" && Array.isArray(step.content)) {
+      for (const item of step.content) {
+        if (item.type === "text" && typeof item.text === "string") {
+          textParts.push(item.text);
+        }
+      }
+    }
+  }
+  return textParts.join("").trim();
+}
+
 function classifySdkError(
   error: unknown,
   agentLabel: string,
@@ -77,10 +104,16 @@ function classifySdkError(
     name?: string;
     message?: string;
     status?: number;
+    statusCode?: number;
     code?: string | number;
   };
   const message = errObj?.message ?? String(error);
-  const status = typeof errObj?.status === "number" ? errObj.status : undefined;
+  const status =
+    typeof errObj?.status === "number"
+      ? errObj.status
+      : typeof errObj?.statusCode === "number"
+        ? errObj.statusCode
+        : undefined;
 
   if (
     errObj?.name === "AbortError" ||
@@ -95,6 +128,8 @@ function classifySdkError(
 
   if (
     errObj?.name === "APIConnectionTimeoutError" ||
+    errObj?.name === "TimeoutError" ||
+    errObj?.name === "ContinuationInterruptedError" ||
     status === 408 ||
     status === 504 ||
     /timeout|timed out/i.test(message)
@@ -155,7 +190,6 @@ export async function callStructuredAgent<T>(
     systemInstruction,
     prompt,
     schema,
-    temperature = 0.2,
     maxOutputTokens = 3072,
     timeoutMs = 20_000,
     signal,
@@ -171,7 +205,7 @@ export async function callStructuredAgent<T>(
 
   const { apiKey, model } = getGeminiConfig();
   const ai = new GoogleGenAI({ apiKey });
-  const responseFormat = buildGeminiJsonSchema(schema);
+  const jsonSchema = buildGeminiJsonSchema(schema);
 
   let rawText = "";
   try {
@@ -180,18 +214,20 @@ export async function callStructuredAgent<T>(
         model,
         system_instruction: systemInstruction,
         input: prompt,
-        response_format: responseFormat,
-        response_mime_type: "application/json",
+        response_format: {
+          type: "text",
+          mime_type: "application/json",
+          schema: jsonSchema,
+        },
         generation_config: {
-          temperature,
           max_output_tokens: maxOutputTokens,
           thinking_summaries: "none",
         },
         store: false,
       },
       {
-        maxRetries: 0,
-        timeout: timeoutMs,
+        retries: { strategy: "none" },
+        timeout_ms: timeoutMs,
         signal,
       }
     );
@@ -199,22 +235,20 @@ export async function callStructuredAgent<T>(
     if (
       interaction.status === "failed" ||
       interaction.status === "cancelled" ||
-      interaction.status === "incomplete"
+      interaction.status === "incomplete" ||
+      interaction.status === "budget_exceeded"
     ) {
+      const errorDetail = interaction.errors?.[0]?.message;
       throw new GeminiServiceError(
         "MODEL_ERROR",
-        `${agentLabel} returned interaction status "${interaction.status}".`,
+        errorDetail
+          ? `${agentLabel} failed (${interaction.status}): ${errorDetail}`
+          : `${agentLabel} returned interaction status "${interaction.status}".`,
         502
       );
     }
 
-    const textParts: string[] = [];
-    for (const output of interaction.outputs ?? []) {
-      if (output.type === "text" && typeof output.text === "string") {
-        textParts.push(output.text);
-      }
-    }
-    rawText = textParts.join("").trim();
+    rawText = extractInteractionText(interaction);
   } catch (error) {
     throw classifySdkError(error, agentLabel, signal);
   }
