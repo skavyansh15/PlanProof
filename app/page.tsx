@@ -136,9 +136,9 @@ export default function HomePage() {
       isGenerating={isGenerating}
       onNewPlan={handleNewPlan}
     >
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 print:block">
         {/* Left Sidebar: Event Configuration Panel */}
-        <div className="lg:col-span-4">
+        <div className="no-print lg:col-span-4">
           <div className="lg:sticky lg:top-20">
             <EventForm
               key={formKey}
@@ -151,7 +151,7 @@ export default function HomePage() {
         </div>
 
         {/* Main Command Center: Hero, War Room & Results */}
-        <div className="space-y-6 lg:col-span-8">
+        <div className="space-y-6 lg:col-span-8 print:w-full print:space-y-0">
           {effectivePhase === "empty" && (
             <div className="no-print pp-enter space-y-6">
               {/* Compact AI Command Center Hero */}

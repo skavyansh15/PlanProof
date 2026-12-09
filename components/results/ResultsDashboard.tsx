@@ -23,6 +23,7 @@ import { StatusBadge } from "@/components/shared/StatusBadge";
 import { AuditTrail } from "./AuditTrail";
 import { BudgetTab } from "./BudgetTab";
 import { ChecklistTab } from "./ChecklistTab";
+import { PrintBrief } from "./PrintBrief";
 import { ScheduleTab } from "./ScheduleTab";
 
 type ResultTabId = "schedule" | "budget" | "checklist" | "audit";
@@ -78,7 +79,15 @@ export function ResultsDashboard({
   };
 
   const handlePrint = () => {
+    const previousTitle = document.title;
+    const safeHeadline = finalPlan.headline
+      .replace(/[\\/:*?"<>|]/g, "-")
+      .trim();
+    if (safeHeadline) {
+      document.title = `${safeHeadline} - Event Brief`;
+    }
     window.print();
+    document.title = previousTitle;
   };
 
   const bannerConfig =
@@ -147,10 +156,10 @@ export function ResultsDashboard({
   ];
 
   return (
-    <section className="pp-enter space-y-5">
-      {/* Verification Status & Export Header */}
+    <section className="pp-enter space-y-5 print:space-y-0">
+      {/* Verification Status & Export Header (Screen Only) */}
       <div
-        className={`overflow-hidden rounded-2xl border shadow-sm print-shadow-none ${bannerConfig.container}`}
+        className={`no-print overflow-hidden rounded-2xl border shadow-sm ${bannerConfig.container}`}
       >
         <div className={`h-1 w-full ${bannerConfig.stripe}`} />
         <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-start sm:justify-between sm:p-5">
@@ -214,8 +223,8 @@ export function ResultsDashboard({
         </div>
       </div>
 
-      {/* Results Summary Header Card */}
-      <div className="rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm print-shadow-none">
+      {/* Results Summary Header Card (Screen Only) */}
+      <div className="no-print rounded-2xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="max-w-2xl">
             <h2 className="text-lg font-bold tracking-tight text-[#111827] sm:text-xl">
@@ -359,37 +368,8 @@ export function ResultsDashboard({
         </div>
       </div>
 
-      {/* Print-Only Full Document View */}
-      <div className="hidden print:block space-y-8">
-        <div className="border-t border-slate-200 pt-4">
-          <ScheduleTab
-            schedule={finalPlan.schedule}
-            assumptions={finalPlan.assumptions}
-            validation={finalScheduleValidation}
-            eventDate={input.eventDate}
-          />
-        </div>
-        <div className="border-t border-slate-200 pt-4">
-          <BudgetTab budget={finalBudget} guestCount={input.guestCount} />
-        </div>
-        <div className="border-t border-slate-200 pt-4">
-          <ChecklistTab
-            checklist={finalPlan.checklist}
-            checkedTaskIds={checkedTaskIds}
-            onToggleTask={onToggleTask}
-            readOnly
-          />
-        </div>
-        <div className="border-t border-slate-200 pt-4">
-          <AuditTrail
-            devilAdvocate={devilAdvocate}
-            revisionApplied={revisionApplied}
-            revisionSummary={revisionSummary}
-            auditTrail={auditTrail}
-            systemCorrections={systemCorrections}
-          />
-        </div>
-      </div>
+      {/* Dedicated Print-Only Standalone Event Brief */}
+      <PrintBrief payload={payload} checkedTaskIds={checkedTaskIds} />
     </section>
   );
 }

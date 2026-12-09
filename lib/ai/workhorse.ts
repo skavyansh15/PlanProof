@@ -27,7 +27,7 @@ export async function runWorkhorseV1Agent(
     schema: WorkhorsePlanSchema,
     temperature: 0.25,
     maxOutputTokens: 8192,
-    timeoutMs: 30_000,
+    timeoutMs: 35_000,
     signal,
   });
 
@@ -50,7 +50,7 @@ export async function runWorkhorseRevisionAgent(
     schema: WorkhorseRevisionSchema,
     temperature: 0.2,
     maxOutputTokens: 8192,
-    timeoutMs: 30_000,
+    timeoutMs: 35_000,
     signal,
   });
 

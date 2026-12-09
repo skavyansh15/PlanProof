@@ -211,6 +211,22 @@ export function usePlanGeneration(options?: {
           }
           return next;
         });
+        setTimeline((prev) => {
+          const lastWorking = [...prev]
+            .reverse()
+            .find((entry) => entry.status === "working");
+          return [
+            ...prev,
+            {
+              id: `error-${prev.length}`,
+              agent: lastWorking?.agent ?? "mastermind",
+              status: "error",
+              step: lastWorking?.step ?? "mastermind",
+              message,
+              timestamp: new Date().toISOString(),
+            },
+          ];
+        });
         setError({ message, code });
         setPhase("error");
       };

@@ -28,7 +28,7 @@ export async function runDevilsAdvocateAgent(
     schema: DevilAdvocateOutputSchema,
     temperature: 0.2,
     maxOutputTokens: 4096,
-    timeoutMs: 25_000,
+    timeoutMs: 35_000,
     signal,
   });
 

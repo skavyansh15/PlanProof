@@ -28,10 +28,12 @@ Your job is to convert the user's 4 event inputs into a crisp strategic brief, r
 
 Rules:
 - Be practical and grounded. Do NOT invent specific venue names, real vendor companies, or claimed market price quotes.
-- When start/end times or location are not given by the user, state sensible default single-day agenda assumptions clearly.
+- Keep eventBrief concise (under 450 characters).
+- Include at most 6 concise planning assumptions (default single-day agenda if times/venue are not given).
 - Assess feasibility honestly ("feasible", "tight", or "at_risk") based on per-guest budget, guest count, and event type.
+- Provide 4 to 10 subtasks (strictly between 4 and 12), with concise titles (under 90 chars) and successCriteria (under 160 chars).
 - Every subtask id must use lowercase letters, numbers, and hyphens only (e.g., "venue-lock", "catering-prep").
-- Every dependsOn entry must reference valid subtask IDs from your subtasks list.
+- Every dependsOn entry must reference valid subtask IDs from your subtasks list (at most 6 dependencies).
 - Output strict JSON matching the requested schema.`;
 
 export function buildMastermindPrompt(input: EventInput): string {
@@ -71,7 +73,7 @@ ORIGINAL EVENT BRIEF:
 ${formatEventBrief(input)}
 
 MASTERMIND STRATEGIC BREAKDOWN:
-${JSON.stringify(mastermind, null, 2)}
+${JSON.stringify(mastermind)}
 
 Produce a cohesive schedule, a 10,000-bps budget allocation split tailored to the guest count and event type, and an execution checklist aligned with Mastermind's subtasks.`;
 }
@@ -86,6 +88,7 @@ Audit Focus:
 4. Unstated or risky assumptions.
 
 Rules:
+- Return 3 to 6 high-impact, concise findings (never more than 12). Keep summary under 450 chars and each issue, evidence, and recommendedFix crisp (under 220 chars).
 - Be specific: cite concrete evidence from the V1 schedule times, budget weights, or guest count.
 - Give each finding a short unique ID like "DA-1", "DA-2", etc.
 - Mark revisionRequired = true and overallStatus = "revise" if there are any critical, high, or medium severity issues that Workhorse should fix.
@@ -106,31 +109,27 @@ ORIGINAL EVENT BRIEF:
 ${formatEventBrief(input)}
 
 MASTERMIND CONSTRAINTS & RISK FOCUS:
-${JSON.stringify(mastermind, null, 2)}
+${JSON.stringify(mastermind)}
 
 PROGRAMMATIC PRE-AUDIT RESULTS:
-${JSON.stringify(
-  {
-    budget: {
-      formattedTotalBudget: preAudit.budget.formattedTotalBudget,
-      originalWeightSumBps: preAudit.budget.originalWeightSumBps,
-      wasNormalized: preAudit.budget.wasNormalized,
-      allocations: preAudit.budget.allocations.map((a) => ({
-        category: a.category,
-        percentage: a.percentage,
-        formattedAmount: a.formattedAmount,
-      })),
-    },
-    scheduleIssues: preAudit.schedule.issues,
-    checklistIssues: preAudit.checklist.issues,
-    summaryNotes: preAudit.summaryNotes,
+${JSON.stringify({
+  budget: {
+    formattedTotalBudget: preAudit.budget.formattedTotalBudget,
+    originalWeightSumBps: preAudit.budget.originalWeightSumBps,
+    wasNormalized: preAudit.budget.wasNormalized,
+    allocations: preAudit.budget.allocations.map((a) => ({
+      category: a.category,
+      percentage: a.percentage,
+      formattedAmount: a.formattedAmount,
+    })),
   },
-  null,
-  2
-)}
+  scheduleIssues: preAudit.schedule.issues,
+  checklistIssues: preAudit.checklist.issues,
+  summaryNotes: preAudit.summaryNotes,
+})}
 
 WORKHORSE V1 PLAN TO AUDIT:
-${JSON.stringify(workhorseV1, null, 2)}
+${JSON.stringify(workhorseV1)}
 
 Identify genuine operational, budget, or scheduling flaws and return structured audit tickets.`;
 }
@@ -162,13 +161,13 @@ ORIGINAL EVENT BRIEF:
 ${formatEventBrief(input)}
 
 WORKHORSE V1 PLAN:
-${JSON.stringify(workhorseV1, null, 2)}
+${JSON.stringify(workhorseV1)}
 
 DEVIL'S ADVOCATE SUMMARY:
 ${devilAdvocate.summary}
 
 ACTIONABLE FINDINGS THAT MUST BE RESOLVED (return a resolution for EVERY id listed below):
-${JSON.stringify(actionableFindings, null, 2)}
+${JSON.stringify(actionableFindings)}
 
 Return the complete revised plan, revisionSummary, and resolutions matching each actionable findingId.`;
 }

@@ -43,10 +43,21 @@ function deriveStepStatus(
     if (step === "workhorse_v2" && latest.message.includes("promoted without extra revision")) {
       return "skipped";
     }
+    if (latest.status === "error") return "failed";
     if (latest.status === "working") return "running";
     if (latest.status === "completed") return "completed";
     if (latest.status === "warning") return "warning";
-    if (latest.status === "error") return "failed";
+  }
+
+  // If a live timeline exists, only fall back to error state if the agent failed before emitting a step event.
+  if (timeline.length > 0) {
+    if (step === "mastermind" && agentStates.mastermind.status === "error") {
+      return "failed";
+    }
+    if (step === "devils_advocate" && agentStates.devils_advocate.status === "error") {
+      return "failed";
+    }
+    return "waiting";
   }
 
   // Fallback for hydrated localStorage plans (timeline is empty on reload).
@@ -67,11 +78,17 @@ function deriveStepStatus(
   }
   if (step === "devils_advocate") return mapAgentStatus(agentStates.devils_advocate.status);
   if (step === "workhorse_v2") {
-    if (agentStates.workhorse.status === "completed") {
+    if (
+      agentStates.workhorse.status === "completed" &&
+      agentStates.mastermind.status === "completed" &&
+      agentStates.devils_advocate.status !== "error"
+    ) {
       if (agentStates.workhorse.message.includes("no revisions required")) {
         return "skipped";
       }
-      return "completed";
+      if (agentStates.workhorse.message.includes("applied V2 revisions")) {
+        return "completed";
+      }
     }
     if (liveAudit && !liveAudit.devilAdvocate.revisionRequired && !isGenerating) {
       return "skipped";
