@@ -1,5 +1,7 @@
 # PlanProof — The Agent Trio
 
+### Deployed vercel link - https://planproof-five.vercel.app/
+
 PlanProof is an AI-powered event planning workspace built with Next.js App Router, TypeScript, Tailwind CSS, Zod 4, and the official Google `@google/genai` SDK.
 
 Three specialized agents collaborate in a live War Room to turn four inputs (event type, date, total budget + currency, and guest count) into a verified schedule, mathematically exact budget split, actionable checklist, and Caught & Fixed audit trail:
