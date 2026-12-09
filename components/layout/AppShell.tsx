@@ -1,0 +1,29 @@
+import type { ReactNode } from "react";
+import { AppHeader } from "./AppHeader";
+
+interface AppShellProps {
+  hasPlan: boolean;
+  isGenerating: boolean;
+  onNewPlan: () => void;
+  children: ReactNode;
+}
+
+export function AppShell({
+  hasPlan,
+  isGenerating,
+  onNewPlan,
+  children,
+}: AppShellProps) {
+  return (
+    <div className="min-h-screen bg-[#F7F8FA] text-slate-900">
+      <AppHeader
+        hasPlan={hasPlan}
+        isGenerating={isGenerating}
+        onNewPlan={onNewPlan}
+      />
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        {children}
+      </main>
+    </div>
+  );
+}
