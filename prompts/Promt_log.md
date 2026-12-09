@@ -2091,13 +2091,1482 @@ The final deliverable must be a complete, working, deployable PlanProof applicat
 
 
 
-\## 5. Debugging Prompts
+\## 5. Debugging Prompts (used claude)
 
-Actual prompts used to resolve issues.
+Act as a senior software engineer and debug my PlanProof project.
+
+Review the code and the error/logs I provide. Identify the root cause, explain it briefly, and suggest the smallest reliable fix.
+
+Important:
 
 
 
-\## 6. Final Review
+\* Don't rewrite working code unnecessarily.
 
-Prompts used to test and improve the output.
+\* Don't change the existing architecture or UI unless required.
+
+\* Fix the actual issue, not just the symptoms.
+
+\* Check for TypeScript errors, runtime errors, API integration issues, and edge cases.
+
+\* Tell me exactly which files need changes and provide the corrected code.
+
+
+
+First analyze the issue. Don't make assumptions.
+
+
+
+
+
+I have saved my api key .env.local but i am getting this error-
+
+
+## 6. UI redesigning(antigravity)
+
+Act as a world-class Product Designer, Senior UI/UX Engineer and Frontend Architect specializing in premium AI-powered SaaS products.
+
+
+
+The existing PlanProof application is already built and its core functionality is working correctly.
+
+
+
+Your task is to completely reimagine its user interface and user experience to make it significantly more interactive, intuitive, visually impressive, polished and unmistakably AI-powered.
+
+
+
+THIS IS A UI/UX REDESIGN, NOT A REBUILD.
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+
+\# 1. ABSOLUTE NON-NEGOTIABLE RULE
+
+DO NOT BREAK, REMOVE, MODIFY OR REGRESS A SINGLE EXISTING WORKING FEATURE.
+
+The existing application's functionality must remain exactly as it is.
+
+
+
+Before making any changes:
+
+
+
+1\. Inspect the entire existing repository.
+
+2\. Understand the current component structure.
+
+3\. Identify all existing features and user interactions.
+
+4\. Understand the existing state management and data flow.
+
+5\. Identify all API routes and their request/response contracts.
+
+6\. Identify the existing AI agent orchestration and streaming implementation.
+
+7\. Understand how the existing components communicate with one another.
+
+
+
+Treat the existing implementation as complete truth.
+
+\### Strict preservation requirements
+
+
+
+You MUST preserve:
+
+
+
+\- All four event input fields.
+
+\- Event type selection.
+
+\- Event date selection and validation.
+
+\- Budget input and currency selection.
+
+\- Guest count input and validation.
+
+\- All demo presets.
+
+\- The existing Generate Plan functionality.
+
+\- Mastermind agent execution.
+
+\- Workhorse agent execution.
+
+\- Devil's Advocate agent execution.
+
+\- Agent execution order.
+
+\- Conditional revision mechanism.
+
+\- Existing Gemini integration.
+
+\- Existing API routes.
+
+\- Existing request and response structures.
+
+\- SSE streaming and progress updates, if implemented.
+
+\- Budget calculations and reconciliation.
+
+\- Schedule generation and validation.
+
+\- Checklist generation and interactions.
+
+\- Caught \& Fixed audit trail.
+
+\- Existing error handling.
+
+\- Existing loading states and success states.
+
+\- Copy Markdown functionality.
+
+\- Print / Save as PDF functionality.
+
+\- localStorage persistence, if implemented.
+
+\- Existing responsive functionality.
+
+
+
+Do not rename API fields, change TypeScript interfaces, modify Zod schemas or alter backend contracts.
+
+
+
+Do not replace working functionality with static mockups, hardcoded data or simulated agent responses.
+
+
+
+Do not remove existing buttons or interactions simply because they do not fit the new design.
+
+
+
+If a visual improvement requires modifying a functional component, preserve its existing props, state, callbacks and behaviour.
+
+
+
+\*\*When in doubt, preserve functionality and choose the less invasive visual change.\*\*
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+
+\# 2. DESIGN VISION
+
+
+
+Transform PlanProof into a premium AI-powered event-planning command center.
+
+
+
+The application should feel like a sophisticated AI SaaS product rather than a conventional event management dashboard or a generic AI chatbot.
+
+
+
+Design inspiration:
+
+
+
+\- Premium AI productivity platforms.
+
+\- Modern enterprise SaaS dashboards.
+
+\- Advanced AI agent orchestration interfaces.
+
+\- Minimalist command-center interfaces.
+
+\- High-quality data visualization products.
+
+
+
+The visual identity should communicate:
+
+
+
+INTELLIGENCE + PRECISION + COLLABORATION + TRUST.
+
+
+
+The application should look polished enough to be presented in front of hackathon judges, investors and potential users.
+
+
+
+Avoid:
+
+\- Generic dashboard templates.
+
+\- Excessive gradients.
+
+\- Excessive glassmorphism.
+
+\- Overly rounded components everywhere.
+
+\- Unnecessary decorative elements.
+
+\- Emoji-based icons.
+
+\- Excessive animations.
+
+\- Cluttered layouts.
+
+\- Random colors.
+
+\- Huge empty spaces.
+
+\- Unnecessary UI elements.
+
+
+
+Use Lucide icons consistently. NO EMOJIS ANYWHERE.
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+
+\# 3. VISUAL DESIGN SYSTEM
+
+
+
+Create a consistent design system and apply it throughout the entire application.
+
+
+
+\### Color palette
+
+
+
+Use a sophisticated dark navy and clean light interface.
+
+
+
+Primary dark:
+
+\#0B1020
+
+
+
+Secondary dark:
+
+\#111827
+
+
+
+Primary accent:
+
+\#6366F1
+
+
+
+Secondary accent:
+
+\#8B5CF6
+
+
+
+Background:
+
+\#F7F8FC
+
+
+
+Card background:
+
+\#FFFFFF
+
+
+
+Primary text:
+
+\#111827
+
+
+
+Secondary text:
+
+\#667085
+
+
+
+Success:
+
+\#059669
+
+
+
+Warning:
+
+\#D97706
+
+
+
+Error:
+
+\#DC2626
+
+
+
+Borders:
+
+\#E5E7EB
+
+
+
+Use gradients selectively for primary AI-related elements and important visual highlights.
+
+
+
+\### Typography
+
+
+
+Use Geist Sans or Inter.
+
+
+
+Typography should have:
+
+\- Strong page headings.
+
+\- Clear section headings.
+
+\- Compact metadata.
+
+\- Readable body text.
+
+\- Consistent font weights.
+
+\- Clear visual hierarchy.
+
+
+
+\### Component styling
+
+
+
+Use:
+
+\- Subtle shadows.
+
+\- Fine borders.
+
+\- Consistent spacing.
+
+\- Carefully designed card surfaces.
+
+\- Refined hover states.
+
+\- Smooth transitions.
+
+\- Consistent border radii.
+
+\- Proper alignment.
+
+\- Strong visual contrast.
+
+
+
+Create reusable design tokens wherever practical.
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+
+\# 4. REDESIGN THE MAIN APPLICATION EXPERIENCE
+
+
+
+Reimagine the overall layout to feel like a modern AI command center.
+
+
+
+\### A. Application header
+
+
+
+Create a premium header containing:
+
+
+
+\- PlanProof brand identity.
+
+\- Small product descriptor: THE AGENT TRIO.
+
+\- Clear visual hierarchy.
+
+\- New Plan / Reset action, preserving existing functionality.
+
+
+
+Keep it compact and elegant.
+
+
+
+\### B. Hero / Introduction section
+
+
+
+Create a visually compelling introduction.
+
+
+
+Suggested heading:
+
+
+
+"Plan smarter. Execute flawlessly."
+
+
+
+Supporting text:
+
+
+
+"Three specialized AI agents collaborate to build, challenge and verify your event plan."
+
+
+
+Add a subtle AI-inspired visual element such as an abstract interconnected agent network or animated orbital graphic.
+
+
+
+Keep the section compact enough that users can reach the event form without excessive scrolling.
+
+
+
+\### C. Event configuration panel
+
+
+
+Redesign the existing event input form into an intuitive, premium configuration panel.
+
+
+
+Requirements:
+
+
+
+\- Visually distinguish the four inputs.
+
+\- Use clear field labels.
+
+\- Provide helpful input descriptions.
+
+\- Improve date picker presentation.
+
+\- Improve budget and currency selection.
+
+\- Make the guest count field intuitive.
+
+\- Improve focus, hover and validation states.
+
+\- Make the Generate Plan button visually prominent.
+
+
+
+Demo presets should appear as attractive selectable cards or compact preset chips.
+
+
+
+Use appropriate Lucide icons instead of emojis.
+
+
+
+Make preset selection visually obvious.
+
+
+
+Do not change the underlying form logic.
+
+
+
+\### D. Generate Plan button
+
+
+
+Make the primary action visually impressive.
+
+
+
+Use:
+
+\- Strong contrast.
+
+\- Subtle gradient or accent.
+
+\- Refined hover animation.
+
+\- Loading animation.
+
+\- Clear disabled state.
+
+
+
+While generation is running, change its visual state appropriately.
+
+
+
+Preserve the existing generation callback exactly.
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+
+\# 5. REIMAGINE THE WAR ROOM — THE MAIN DIFFERENTIATOR
+
+
+
+This is the most important visual section of PlanProof.
+
+
+
+It should look like a sophisticated AI orchestration interface.
+
+
+
+The three agents must be visually distinguishable.
+
+
+
+\### Agent 1 — MASTERMIND
+
+
+
+Identity:
+
+Strategic planning intelligence.
+
+
+
+Visual direction:
+
+\- Indigo accent.
+
+\- Brain or network Lucide icon.
+
+\- Structured planning visual.
+
+\- Elegant status indicator.
+
+
+
+Display:
+
+\- Agent name.
+
+\- Role description.
+
+\- Current status.
+
+\- Short activity description.
+
+\- Completion indicator.
+
+
+
+\### Agent 2 — WORKHORSE
+
+
+
+Identity:
+
+Execution and plan generation.
+
+
+
+Visual direction:
+
+\- Violet accent.
+
+\- Workflow or hammer icon.
+
+\- Subtle activity animation.
+
+\- Execution status indicator.
+
+
+
+Display:
+
+\- Agent name.
+
+\- Role description.
+
+\- Current status.
+
+\- Short activity description.
+
+\- Completion indicator.
+
+
+
+\### Agent 3 — DEVIL'S ADVOCATE
+
+
+
+Identity:
+
+Independent auditing and risk detection.
+
+
+
+Visual direction:
+
+\- Teal or amber accent.
+
+\- Shield-check icon.
+
+\- Audit-oriented visual language.
+
+\- Risk status indicator.
+
+
+
+Display:
+
+\- Agent name.
+
+\- Role description.
+
+\- Current status.
+
+\- Short activity description.
+
+\- Completion indicator.
+
+
+
+\### Agent orchestration visualization
+
+
+
+Visually connect the three agents.
+
+
+
+Show their execution sequence:
+
+
+
+MASTERMIND
+
+↓
+
+WORKHORSE V1
+
+↓
+
+DEVIL'S ADVOCATE
+
+↓
+
+WORKHORSE V2 (when required)
+
+
+
+Use:
+
+\- Connecting lines.
+
+\- Progress indicators.
+
+\- Animated status transitions.
+
+\- Subtle glow effects.
+
+\- Clear completed/running/waiting/failed states.
+
+
+
+The visualization should make it immediately obvious that three specialized agents are collaborating.
+
+
+
+\### Activity feed
+
+
+
+Redesign the existing progress feed as an elegant live activity timeline.
+
+
+
+Display real backend progress events.
+
+
+
+Example visual messages:
+
+
+
+"Mastermind is analyzing your event requirements."
+
+
+
+"Workhorse is assembling your event schedule."
+
+
+
+"Devil's Advocate is auditing budget feasibility."
+
+
+
+"Workhorse is resolving identified issues."
+
+
+
+These are illustrative messages. Use actual existing backend progress information wherever available.
+
+
+
+IMPORTANT:
+
+Do not simulate agent progress.
+
+Do not invent successful execution.
+
+Do not change the SSE implementation.
+
+Do not introduce artificial delays to make the application appear intelligent.
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+
+\# 6. REDESIGN THE FINAL RESULTS DASHBOARD
+
+
+
+The results dashboard should feel like a professional event management workspace.
+
+
+
+Create a visually strong results header.
+
+
+
+Show:
+
+\- Event name.
+
+\- Event date.
+
+\- Number of guests.
+
+\- Total budget.
+
+\- Final verification status.
+
+
+
+Use the existing result data.
+
+
+
+\### A. Schedule tab
+
+
+
+Transform the schedule into a beautiful vertical timeline.
+
+
+
+Each activity should display:
+
+
+
+\- Start time.
+
+\- End time.
+
+\- Activity title.
+
+\- Description.
+
+\- Responsible person/team.
+
+\- Activity type.
+
+
+
+Use visual timeline connectors and clear time labels.
+
+
+
+Make it easy to scan the complete event schedule.
+
+
+
+Avoid excessive card nesting.
+
+
+
+\### B. Budget tab
+
+
+
+Make the budget section visually impressive and easy to understand.
+
+
+
+Create:
+
+\- Total budget summary.
+
+\- Total allocated amount.
+
+\- Remaining amount.
+
+\- Category-wise allocation.
+
+\- Percentage distribution.
+
+\- Clear allocation explanations.
+
+
+
+Use refined horizontal progress bars.
+
+
+
+Use different but harmonious category colors.
+
+
+
+Make the exact budget total visually prominent.
+
+
+
+Preserve all existing calculation logic.
+
+
+
+Never calculate or modify the budget independently in the frontend if the existing backend already provides the verified allocation amounts.
+
+
+
+\### C. Checklist tab
+
+
+
+Transform the checklist into a polished task-management interface.
+
+
+
+Group tasks into:
+
+
+
+\- Before event.
+
+\- Event day.
+
+\- After event.
+
+
+
+Each task should show:
+
+\- Checkbox.
+
+\- Task title.
+
+\- Description.
+
+\- Priority.
+
+\- Assigned owner.
+
+\- Due date or timing.
+
+
+
+Add subtle interactions:
+
+\- Hover highlighting.
+
+\- Smooth checkbox transition.
+
+\- Completed task styling.
+
+\- Progress summary if supported by existing state.
+
+
+
+Preserve the existing checklist state and persistence logic.
+
+
+
+\### D. CAUGHT \& FIXED — SIGNATURE FEATURE
+
+
+
+Give this section a distinctive visual identity.
+
+
+
+It should look like an AI audit and issue-resolution interface.
+
+
+
+For each finding, show:
+
+
+
+\- Finding ID.
+
+\- Severity.
+
+\- Category.
+
+\- What went wrong.
+
+\- Supporting evidence.
+
+\- Recommended correction.
+
+\- Actual resolution by Workhorse.
+
+
+
+Use clear visual distinction between:
+
+
+
+ISSUE DETECTED
+
+RECOMMENDED FIX
+
+RESOLUTION APPLIED
+
+
+
+Use restrained warning and success colors.
+
+
+
+Make findings expandable/collapsible if this can be implemented without disrupting existing functionality.
+
+
+
+If there are no findings, show a polished audit-passed state.
+
+
+
+Do not fabricate audit findings or resolutions.
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+
+\# 7. MICRO-INTERACTIONS AND ANIMATIONS
+
+
+
+Make the application feel responsive and alive.
+
+
+
+Use Framer Motion only if it is not already installed and can be added safely. Otherwise, prefer CSS transitions and animations.
+
+
+
+Implement subtle:
+
+
+
+\- Card hover elevation.
+
+\- Button hover states.
+
+\- Tab transitions.
+
+\- Agent status transitions.
+
+\- Progress animations.
+
+\- Checklist completion animations.
+
+\- Expand/collapse transitions.
+
+\- Loading indicators.
+
+\- Success feedback.
+
+
+
+Keep animations fast and restrained.
+
+
+
+Avoid:
+
+\- Constant pulsing everywhere.
+
+\- Distracting animated backgrounds.
+
+\- Excessive floating elements.
+
+\- Animations that block interactions.
+
+\- Long artificial loading sequences.
+
+
+
+Respect prefers-reduced-motion.
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+
+\# 8. LOADING, EMPTY, ERROR AND SUCCESS STATES
+
+
+
+Every state should feel intentionally designed.
+
+
+
+EMPTY:
+
+Create an inviting initial experience with the event form and demo presets.
+
+
+
+LOADING:
+
+Display the War Room and real agent progress.
+
+
+
+SUCCESS:
+
+Show the completed event plan and verification status.
+
+
+
+WARNING:
+
+Show unresolved risks clearly.
+
+
+
+ERROR:
+
+Display a professional error panel with an understandable message and retry action.
+
+
+
+NO REVISION REQUIRED:
+
+Display a positive audit result explaining that no revision was necessary.
+
+
+
+Never display a success state when the backend reports failure.
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+
+\# 9. RESPONSIVE DESIGN
+
+
+
+The redesigned application must work correctly on:
+
+
+
+\- Desktop.
+
+\- Laptop.
+
+\- Tablet.
+
+\- Mobile.
+
+
+
+Desktop:
+
+Use a spacious, well-structured layout.
+
+
+
+Tablet:
+
+Adjust columns and card sizes.
+
+
+
+Mobile:
+
+Use a single-column layout, readable timelines, stacked agent cards and touch-friendly controls.
+
+
+
+No horizontal overflow.
+
+
+
+No clipped text.
+
+
+
+No broken tabs.
+
+
+
+No inaccessible controls.
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+
+\# 10. STRICT TECHNICAL CONSTRAINTS
+
+
+
+This project is already functional.
+
+
+
+Therefore:
+
+
+
+1\. Do not rewrite the backend.
+
+2\. Do not modify API contracts.
+
+3\. Do not change the Gemini integration.
+
+4\. Do not change agent prompts or orchestration.
+
+5\. Do not change Zod schemas.
+
+6\. Do not change business logic.
+
+7\. Do not modify budget calculations.
+
+8\. Do not change schedule validation.
+
+9\. Do not remove localStorage functionality.
+
+10\. Do not replace actual data with mock data.
+
+11\. Do not remove existing functionality.
+
+12\. Do not introduce unnecessary dependencies.
+
+
+
+Prefer modifying:
+
+\- Existing React components.
+
+\- Existing Tailwind classes.
+
+\- Existing CSS.
+
+\- Existing presentation-only components.
+
+
+
+If you must modify a functional component, isolate visual changes from functional logic.
+
+
+
+Do not refactor working code simply for aesthetic preferences.
+
+
+
+Do not rename existing exports or props unnecessarily.
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+
+\# 11. IMPLEMENTATION STRATEGY
+
+
+
+Work incrementally.
+
+
+
+PHASE 1 — INSPECTION
+
+
+
+Inspect the entire existing application.
+
+
+
+Identify:
+
+\- Existing components.
+
+\- Existing functional interactions.
+
+\- Existing state and props.
+
+\- API contracts.
+
+\- Existing styles.
+
+\- Existing working flows.
+
+
+
+Create a concise internal checklist of functionality that must remain intact.
+
+
+
+PHASE 2 — DESIGN SYSTEM
+
+
+
+Establish consistent:
+
+\- Colors.
+
+\- Typography.
+
+\- Spacing.
+
+\- Borders.
+
+\- Shadows.
+
+\- Buttons.
+
+\- Cards.
+
+\- Status indicators.
+
+
+
+PHASE 3 — MAIN UI REDESIGN
+
+
+
+Redesign:
+
+\- Header.
+
+\- Hero section.
+
+\- Event form.
+
+\- Demo presets.
+
+\- Primary action.
+
+
+
+PHASE 4 — WAR ROOM REDESIGN
+
+
+
+Redesign:
+
+\- Agent cards.
+
+\- Agent status.
+
+\- Execution visualization.
+
+\- Activity timeline.
+
+
+
+Verify actual streaming and agent state updates.
+
+
+
+PHASE 5 — RESULTS REDESIGN
+
+
+
+Redesign:
+
+\- Results header.
+
+\- Schedule.
+
+\- Budget.
+
+\- Checklist.
+
+\- Caught \& Fixed.
+
+
+
+Verify that all existing interactions still work.
+
+
+
+PHASE 6 — FINAL POLISH
+
+
+
+Implement:
+
+\- Micro-interactions.
+
+\- Responsive behaviour.
+
+\- Loading states.
+
+\- Error states.
+
+\- Empty states.
+
+\- Success states.
+
+
+
+PHASE 7 — REGRESSION TESTING
+
+
+
+Run the complete existing application workflow.
+
+
+
+Verify every existing feature.
+
+
+
+Run:
+
+\- TypeScript checks.
+
+\- Linting.
+
+\- Production build.
+
+
+
+Fix all errors introduced by the redesign.
+
+
+
+If an existing feature breaks, prioritize restoring it before continuing with visual improvements.
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+
+\# 12. FINAL ACCEPTANCE CRITERIA
+
+
+
+The redesign is complete only when:
+
+
+
+\- The application looks substantially more polished.
+
+\- The interface feels like a premium AI SaaS product.
+
+\- The three agents are visually distinct.
+
+\- The War Room feels interactive and informative.
+
+\- The results dashboard is easy to navigate.
+
+\- The schedule is visually clear.
+
+\- The budget is easy to understand.
+
+\- The checklist is intuitive.
+
+\- Caught \& Fixed is visually prominent.
+
+\- All existing functionality works exactly as before.
+
+\- All existing API integrations continue working.
+
+\- No mock functionality has replaced real functionality.
+
+\- No existing features have been removed.
+
+\- The application is responsive.
+
+\- There are no TypeScript errors.
+
+\- There are no new console errors.
+
+\- The production build succeeds.
+
+
+
+\# FINAL INSTRUCTION
+
+
+
+Think like a senior product designer and a cautious frontend architect.
+
+
+
+Do not blindly apply generic dashboard styling.
+
+
+
+Make deliberate design decisions that give PlanProof its own recognizable identity.
+
+
+
+The goal is a substantial visual and interaction upgrade without compromising the existing application.
+
+
+
+\*\*Preserve the working product. Elevate the experience. Do not break anything.\*\*
+
+
+
+Before finishing, provide a summary of:
+
+1\. Files modified.
+
+2\. Visual improvements implemented.
+
+3\. Existing functionality verified.
+
+4\. Tests performed.
+
+5\. Any remaining issues.
+
+
+
+Start by inspecting the existing repository. Do not write code until you understand the current implementation.
 

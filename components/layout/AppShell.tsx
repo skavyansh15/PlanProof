@@ -15,7 +15,7 @@ export function AppShell({
   children,
 }: AppShellProps) {
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-slate-900">
+    <div className="min-h-screen bg-[#F7F8FC] text-[#111827]">
       <AppHeader
         hasPlan={hasPlan}
         isGenerating={isGenerating}

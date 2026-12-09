@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarClock, CheckSquare, Square, User } from "lucide-react";
+import { CalendarClock, Check, User } from "lucide-react";
 import type { Phase, Priority } from "@/lib/schemas/event.schema";
 import type { ChecklistItem } from "@/lib/schemas/workhorse.schema";
 import { StatusBadge, type BadgeTone } from "@/components/shared/StatusBadge";
@@ -72,24 +72,26 @@ export function ChecklistTab({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+      <div className="rounded-xl border border-[#E5E7EB] bg-[#F7F8FC] p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-slate-900">
+            <h3 className="text-sm font-semibold text-[#111827]">
               Execution Checklist
             </h3>
-            <p className="text-xs text-slate-600">
-              {completedCount} of {checklist.length} tasks completed (
-              {completionPct}%)
+            <p className="text-xs text-[#667085]">
+              <span className="font-semibold text-[#111827]">
+                {completedCount}
+              </span>{" "}
+              of {checklist.length} tasks completed ({completionPct}%)
             </p>
           </div>
-          <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-200">
-            Saved locally
+          <span className="rounded-full border border-[#E5E7EB] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#667085]">
+            Auto-saved locally
           </span>
         </div>
-        <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+        <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-200/80">
           <div
-            className="h-full rounded-full bg-teal-600 transition-all"
+            className="h-full rounded-full bg-gradient-to-r from-[#6366F1] to-[#059669] transition-all duration-300"
             style={{ width: `${completionPct}%` }}
           />
         </div>
@@ -99,14 +101,22 @@ export function ChecklistTab({
         {PHASE_SECTIONS.map((section) => {
           const items = checklist.filter((c) => c.phase === section.phase);
           if (items.length === 0) return null;
+          const phaseDone = items.filter((i) =>
+            checkedTaskIds.has(i.id)
+          ).length;
 
           return (
             <div key={section.phase} className="space-y-2.5">
-              <div>
-                <h4 className="text-sm font-semibold text-slate-900">
-                  {section.title}
-                </h4>
-                <p className="text-xs text-slate-500">{section.subtitle}</p>
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E5E7EB] pb-2">
+                <div>
+                  <h4 className="text-sm font-semibold text-[#111827]">
+                    {section.title}
+                  </h4>
+                  <p className="text-xs text-[#667085]">{section.subtitle}</p>
+                </div>
+                <span className="font-mono text-[11px] font-semibold text-[#667085]">
+                  {phaseDone}/{items.length}
+                </span>
               </div>
 
               <div className="space-y-2">
@@ -117,43 +127,45 @@ export function ChecklistTab({
                   return (
                     <div
                       key={task.id}
-                      className={`print-break-inside-avoid rounded-xl border p-3.5 transition ${
+                      className={`print-break-inside-avoid rounded-xl border p-3.5 transition-all duration-150 ${
                         isChecked
-                          ? "border-teal-200 bg-teal-50/40"
-                          : "border-slate-200 bg-white"
+                          ? "border-emerald-200/90 bg-emerald-50/40"
+                          : "border-[#E5E7EB] bg-white hover:border-indigo-200 hover:shadow-2xs"
                       }`}
                     >
                       <div className="flex items-start gap-3">
                         {readOnly ? (
-                          <span className="mt-0.5 text-slate-500">
-                            {isChecked ? (
-                              <CheckSquare className="h-4 w-4 text-teal-700" />
-                            ) : (
-                              <Square className="h-4 w-4 text-slate-400" />
-                            )}
+                          <span
+                            className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
+                              isChecked
+                                ? "border-[#059669] bg-[#059669] text-white"
+                                : "border-slate-300 bg-white"
+                            }`}
+                          >
+                            {isChecked && <Check className="h-3.5 w-3.5" />}
                           </span>
                         ) : (
                           <button
                             type="button"
                             onClick={() => onToggleTask(task.id)}
                             aria-label={`Mark "${task.title}" as ${isChecked ? "incomplete" : "complete"}`}
-                            className="no-print mt-0.5 shrink-0 text-slate-500 transition hover:text-indigo-600"
+                            className={`no-print mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all duration-150 ${
+                              isChecked
+                                ? "border-[#059669] bg-[#059669] text-white shadow-2xs"
+                                : "border-slate-300 bg-white text-transparent hover:border-[#6366F1]"
+                            }`}
                           >
-                            {isChecked ? (
-                              <CheckSquare className="h-5 w-5 text-teal-700" />
-                            ) : (
-                              <Square className="h-5 w-5 text-slate-400" />
-                            )}
+                            <Check className="h-3.5 w-3.5" />
                           </button>
                         )}
 
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span
-                              className={`text-sm font-semibold ${
+                              className={`text-sm font-semibold transition-colors ${
                                 isChecked
-                                  ? "text-slate-500 line-through"
-                                  : "text-slate-900"
+                                  ? "text-[#667085] line-through"
+                                  : "text-[#111827]"
                               }`}
                             >
                               {task.title}
@@ -161,17 +173,21 @@ export function ChecklistTab({
                             <StatusBadge label={prio.label} tone={prio.tone} />
                           </div>
 
-                          <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                          <p
+                            className={`mt-1 text-xs leading-relaxed ${
+                              isChecked ? "text-slate-400" : "text-[#667085]"
+                            }`}
+                          >
                             {task.description}
                           </p>
 
-                          <div className="mt-2 flex flex-wrap items-center gap-4 text-[11px] font-medium text-slate-500">
-                            <span className="inline-flex items-center gap-1">
-                              <User className="h-3 w-3 text-slate-400" />
+                          <div className="mt-2 flex flex-wrap items-center gap-3 text-[11px] font-medium text-[#667085]">
+                            <span className="inline-flex items-center gap-1 rounded-md bg-[#F7F8FC] px-2 py-0.5">
+                              <User className="h-3 w-3 text-[#6366F1]" />
                               {OWNER_LABELS[task.owner]}
                             </span>
-                            <span className="inline-flex items-center gap-1">
-                              <CalendarClock className="h-3 w-3 text-slate-400" />
+                            <span className="inline-flex items-center gap-1 rounded-md bg-[#F7F8FC] px-2 py-0.5">
+                              <CalendarClock className="h-3 w-3 text-[#8B5CF6]" />
                               {formatDueTiming(task.dueOffsetDays)}
                             </span>
                           </div>

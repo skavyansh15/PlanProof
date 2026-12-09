@@ -3,9 +3,10 @@
 import { useMemo, useState } from "react";
 import {
   BrainCircuit,
-  ClipboardCheck,
-  ShieldAlert,
+  Hammer,
+  Network,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { EventForm } from "@/components/planner/EventForm";
@@ -136,9 +137,9 @@ export default function HomePage() {
       onNewPlan={handleNewPlan}
     >
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Left Sidebar: Event Brief Form */}
+        {/* Left Sidebar: Event Configuration Panel */}
         <div className="lg:col-span-4">
-          <div className="lg:sticky lg:top-6">
+          <div className="lg:sticky lg:top-20">
             <EventForm
               key={formKey}
               initialInput={initialFormInput}
@@ -149,59 +150,86 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Main Workspace: War Room & Results */}
+        {/* Main Command Center: Hero, War Room & Results */}
         <div className="space-y-6 lg:col-span-8">
           {effectivePhase === "empty" && (
-            <div className="no-print space-y-6">
-              <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-                <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
-                    <ShieldCheck className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h1 className="text-base font-semibold text-slate-900">
-                      Turn 4 event inputs into an audited execution plan
+            <div className="no-print pp-enter space-y-6">
+              {/* Compact AI Command Center Hero */}
+              <div className="relative overflow-hidden rounded-2xl border border-slate-800/80 bg-[#0B1020] p-6 text-white shadow-sm">
+                <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#6366F1]/20 blur-3xl" />
+                <div className="pointer-events-none absolute -bottom-24 left-12 h-56 w-56 rounded-full bg-[#8B5CF6]/15 blur-3xl" />
+
+                <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="max-w-xl">
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/25 bg-indigo-500/15 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-indigo-200">
+                      <Sparkles className="h-3 w-3 text-indigo-300" />
+                      <span>Multi-Agent Event Command Center</span>
+                    </div>
+
+                    <h1 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-[26px]">
+                      Plan smarter. Execute flawlessly.
                     </h1>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-600">
-                      Instead of trusting a single prompt, PlanProof runs a
-                      deterministic three-agent pipeline with programmatic
-                      budget reconciliation and a live Caught &amp; Fixed audit
-                      trail.
+
+                    <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                      Three specialized AI agents collaborate to build,
+                      challenge and verify your event plan—combining structured
+                      reasoning with deterministic budget and schedule checks.
                     </p>
+                  </div>
+
+                  {/* Subtle Interconnected Agent Orbital Visual */}
+                  <div
+                    aria-hidden="true"
+                    className="relative mx-auto flex h-32 w-32 shrink-0 items-center justify-center sm:mx-0"
+                  >
+                    <div className="pp-orbit-slow absolute inset-1 rounded-full border border-dashed border-indigo-400/35" />
+                    <div className="absolute inset-5 rounded-full border border-violet-400/20" />
+
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-indigo-400/30 bg-[#111827] text-indigo-300 shadow-md shadow-indigo-500/20">
+                      <Network className="h-5 w-5" />
+                    </div>
+
+                    <div className="absolute -top-0.5 left-1/2 flex h-7 w-7 -translate-x-1/2 items-center justify-center rounded-lg border border-indigo-400/40 bg-[#111827] text-[#6366F1] shadow-xs">
+                      <BrainCircuit className="h-3.5 w-3.5" />
+                    </div>
+                    <div className="absolute bottom-1 left-1 flex h-7 w-7 items-center justify-center rounded-lg border border-violet-400/40 bg-[#111827] text-[#8B5CF6] shadow-xs">
+                      <Hammer className="h-3.5 w-3.5" />
+                    </div>
+                    <div className="absolute right-1 bottom-1 flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-400/40 bg-[#111827] text-[#059669] shadow-xs">
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                    </div>
                   </div>
                 </div>
 
-                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-900">
-                      <BrainCircuit className="h-4 w-4 text-indigo-600" />
+                {/* Compact Trio Role Strip */}
+                <div className="relative mt-6 grid grid-cols-1 gap-2.5 border-t border-slate-800 pt-4 sm:grid-cols-3">
+                  <div className="rounded-xl border border-slate-800 bg-[#111827]/90 p-3">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-white">
+                      <BrainCircuit className="h-3.5 w-3.5 text-[#6366F1]" />
                       <span>1. Mastermind</span>
                     </div>
-                    <p className="mt-1.5 text-xs text-slate-600">
-                      Decomposes the event brief into subtasks, feasibility,
-                      assumptions, and risk focus areas.
+                    <p className="mt-1 text-[11px] leading-snug text-slate-400">
+                      Maps constraints, feasibility, assumptions, and subtasks.
                     </p>
                   </div>
 
-                  <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-900">
-                      <ClipboardCheck className="h-4 w-4 text-indigo-600" />
+                  <div className="rounded-xl border border-slate-800 bg-[#111827]/90 p-3">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-white">
+                      <Hammer className="h-3.5 w-3.5 text-[#8B5CF6]" />
                       <span>2. Workhorse</span>
                     </div>
-                    <p className="mt-1.5 text-xs text-slate-600">
-                      Drafts the chronological schedule, basis-point budget
-                      weights, and phased execution checklist.
+                    <p className="mt-1 text-[11px] leading-snug text-slate-400">
+                      Builds schedule, budget weights, checklist, and V2 fixes.
                     </p>
                   </div>
 
-                  <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-900">
-                      <ShieldAlert className="h-4 w-4 text-amber-600" />
+                  <div className="rounded-xl border border-slate-800 bg-[#111827]/90 p-3">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-white">
+                      <ShieldCheck className="h-3.5 w-3.5 text-[#059669]" />
                       <span>3. Devil&apos;s Advocate</span>
                     </div>
-                    <p className="mt-1.5 text-xs text-slate-600">
-                      Audits feasibility, overlaps, and guest ratios; triggers
-                      one targeted V2 revision when needed.
+                    <p className="mt-1 text-[11px] leading-snug text-slate-400">
+                      Audits feasibility, overlaps, and guest-to-budget risks.
                     </p>
                   </div>
                 </div>
