@@ -27,8 +27,8 @@ export async function runDevilsAdvocateAgent(
     prompt: buildDevilsAdvocatePrompt(params),
     schema: DevilAdvocateOutputSchema,
     temperature: 0.2,
-    maxOutputTokens: 2560,
-    timeoutMs: 18_000,
+    maxOutputTokens: 4096,
+    timeoutMs: 25_000,
     signal,
   });
 

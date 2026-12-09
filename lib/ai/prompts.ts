@@ -47,17 +47,18 @@ Your job is to produce a complete, practical Event Plan V1 based on the user's b
 
 Rules:
 - Never invent specific venue names, supplier names, or claimed market quotes. Use clear role/type descriptions (e.g., "Community hall / campus auditorium").
-- State explicit assumptions clearly (default one-day start/end window, venue/vendor placeholders, cost assumptions).
+- State 2-5 concise explicit assumptions (default one-day start/end window, venue/vendor placeholders, cost assumptions).
 - Schedule:
-  - 3 to 18 items in strictly chronological 24-hour HH:mm format.
+  - 6 to 10 focused items (within the allowed 3-18 range) in strictly chronological 24-hour HH:mm format.
   - Every item must have endTime strictly later than startTime.
   - Items must NOT overlap. Include setup, buffer/transition windows, core program, breaks, and teardown.
 - Budget Allocations:
-  - 3 to 9 items using only the allowed categories. Use distinct categories (avoid duplicates).
+  - 5 to 7 distinct items (within the allowed 3-9 range) using only the allowed categories (no duplicates).
   - Return integer weightBps (1 to 10000) representing relative share; the sum of weightBps MUST equal 10000.
-  - Do NOT return currency totals as weights; explain each allocation proportionally in rationale.
+  - Do NOT return currency totals as weights; explain each allocation concisely in 1 short sentence.
 - Checklist:
-  - 6 to 24 actionable tasks across before (dueOffsetDays <= 0), event_day (dueOffsetDays = 0), and after (dueOffsetDays >= 0).
+  - 8 to 12 actionable tasks (within the allowed 6-24 range) across before (dueOffsetDays <= 0), event_day (dueOffsetDays = 0), and after (dueOffsetDays >= 0).
+- Keep all titles, descriptions, and rationales crisp and concise (1 short sentence).
 - Output strict JSON matching the requested schema.`;
 
 export function buildWorkhorseV1Prompt(
@@ -139,6 +140,7 @@ Devil's Advocate has reviewed your V1 plan and issued actionable revision ticket
 
 Rules:
 - Revise the complete event plan (schedule, budgetAllocations, checklist, assumptions, summary, headline) to resolve EVERY actionable finding listed.
+- Keep the revised plan crisp and concise (6-10 schedule items, 5-7 distinct budget allocations, 8-12 checklist items, 1-sentence descriptions).
 - Return a concise revisionSummary explaining the improvements made.
 - Return resolutions: one entry per actionable finding, using the EXACT findingId from Devil's Advocate.
 - NEVER invent new findingIds. Every resolution.findingId must match an ID from the provided actionable findings.

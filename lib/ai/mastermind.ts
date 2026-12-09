@@ -19,8 +19,8 @@ export async function runMastermindAgent(
     prompt: buildMastermindPrompt(input),
     schema: MastermindOutputSchema,
     temperature: 0.2,
-    maxOutputTokens: 2048,
-    timeoutMs: 18_000,
+    maxOutputTokens: 4096,
+    timeoutMs: 25_000,
     signal,
   });
 

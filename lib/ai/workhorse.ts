@@ -26,8 +26,8 @@ export async function runWorkhorseV1Agent(
     prompt: buildWorkhorseV1Prompt(input, mastermind),
     schema: WorkhorsePlanSchema,
     temperature: 0.25,
-    maxOutputTokens: 4096,
-    timeoutMs: 22_000,
+    maxOutputTokens: 8192,
+    timeoutMs: 30_000,
     signal,
   });
 
@@ -49,8 +49,8 @@ export async function runWorkhorseRevisionAgent(
     prompt: buildWorkhorseRevisionPrompt(params),
     schema: WorkhorseRevisionSchema,
     temperature: 0.2,
-    maxOutputTokens: 4096,
-    timeoutMs: 22_000,
+    maxOutputTokens: 8192,
+    timeoutMs: 30_000,
     signal,
   });
 

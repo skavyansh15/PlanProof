@@ -25,7 +25,7 @@ Three specialized agents collaborate in a live War Room to turn four inputs (eve
 2. Create `.env.local` from `.env.example` and set your Gemini API key:
    ```env
    GEMINI_API_KEY=your_gemini_api_key_here
-   GEMINI_MODEL=gemini-3.8-flash
+   GEMINI_MODEL=gemini-3.1-flash-lite
    ```
 3. Run the development server:
    ```bash

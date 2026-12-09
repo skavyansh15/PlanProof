@@ -62,21 +62,30 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const abortController = new AbortController();
-  const timeoutId = setTimeout(() => {
-    abortController.abort(new Error("Request timed out at 55 seconds."));
-  }, 55_000);
+  let clientCancelled = false;
+  let routeTimedOut = false;
 
-  const onRequestAbort = () => {
-    abortController.abort(new Error("Client disconnected."));
-  };
-  request.signal.addEventListener("abort", onRequestAbort, { once: true });
+  const timeoutId = setTimeout(() => {
+    routeTimedOut = true;
+    abortController.abort(new Error("Request timed out at 58 seconds."));
+  }, 58_000);
 
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       let closed = false;
+      const encoder = new TextEncoder();
+
+      const keepAliveId = setInterval(() => {
+        if (closed || clientCancelled) return;
+        try {
+          controller.enqueue(encoder.encode(": keepalive\n\n"));
+        } catch {
+          closed = true;
+        }
+      }, 10_000);
 
       const safeEnqueue = (event: StreamEvent) => {
-        if (closed || abortController.signal.aborted) {
+        if (closed || clientCancelled) {
           return;
         }
         try {
@@ -87,6 +96,7 @@ export async function POST(request: Request): Promise<Response> {
       };
 
       const safeClose = () => {
+        clearInterval(keepAliveId);
         if (!closed) {
           closed = true;
           try {
@@ -104,16 +114,20 @@ export async function POST(request: Request): Promise<Response> {
           abortController.signal
         );
       } catch (error) {
-        const message =
-          error instanceof GeminiServiceError
+        const message = routeTimedOut
+          ? "Plan generation timed out after 58 seconds. Try using GEMINI_MODEL=gemini-3.1-flash-lite or gemini-3.5-flash."
+          : error instanceof GeminiServiceError
             ? error.message
             : error instanceof Error
               ? error.message
               : "Unexpected error during event planning.";
-        const code =
-          error instanceof GeminiServiceError ? error.code : "ORCHESTRATION_ERROR";
+        const code = routeTimedOut
+          ? "TIMEOUT"
+          : error instanceof GeminiServiceError
+            ? error.code
+            : "ORCHESTRATION_ERROR";
 
-        if (!request.signal.aborted) {
+        if (!clientCancelled) {
           safeEnqueue({
             type: "error",
             timestamp: new Date().toISOString(),
@@ -123,13 +137,12 @@ export async function POST(request: Request): Promise<Response> {
         }
       } finally {
         clearTimeout(timeoutId);
-        request.signal.removeEventListener("abort", onRequestAbort);
         safeClose();
       }
     },
     cancel() {
+      clientCancelled = true;
       clearTimeout(timeoutId);
-      request.signal.removeEventListener("abort", onRequestAbort);
       abortController.abort(new Error("Stream cancelled by client."));
     },
   });

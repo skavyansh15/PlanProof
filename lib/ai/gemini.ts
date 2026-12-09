@@ -33,16 +33,50 @@ export function getGeminiConfig(): { apiKey: string; model: string } {
     );
   }
 
-  const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
+  const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.1-flash-lite";
   return { apiKey, model };
 }
 
-function buildGeminiJsonSchema(schema: z.ZodType): Record<string, unknown> {
-  const jsonSchema = z.toJSONSchema(schema) as Record<string, unknown>;
-  if ("$schema" in jsonSchema) {
-    delete jsonSchema.$schema;
+function getThinkingLevelForModel(model: string): "minimal" | "low" {
+  // gemini-3.1-flash-lite supports "minimal" (fastest for multi-agent JSON);
+  // 3.5/3.6/3.7/3.8 flash models use "low" (reject "minimal" with 400).
+  if (model.includes("3.1-flash-lite")) {
+    return "minimal";
   }
-  return jsonSchema;
+  return "low";
+}
+
+const STRIPPED_JSON_SCHEMA_KEYS = new Set([
+  "$schema",
+  "minLength",
+  "maxLength",
+  "pattern",
+  "minItems",
+  "maxItems",
+  "minimum",
+  "maximum",
+]);
+
+function sanitizeJsonSchemaForGemini(node: unknown): unknown {
+  if (Array.isArray(node)) {
+    return node.map(sanitizeJsonSchemaForGemini);
+  }
+  if (node && typeof node === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
+      if (STRIPPED_JSON_SCHEMA_KEYS.has(key)) {
+        continue;
+      }
+      out[key] = sanitizeJsonSchemaForGemini(value);
+    }
+    return out;
+  }
+  return node;
+}
+
+function buildGeminiJsonSchema(schema: z.ZodType): Record<string, unknown> {
+  const jsonSchema = z.toJSONSchema(schema);
+  return sanitizeJsonSchemaForGemini(jsonSchema) as Record<string, unknown>;
 }
 
 function stripMarkdownFences(raw: string): string {
@@ -86,13 +120,22 @@ function extractInteractionText(interaction: {
 function classifySdkError(
   error: unknown,
   agentLabel: string,
-  signal?: AbortSignal
+  parentSignal?: AbortSignal,
+  timeoutTriggered?: boolean
 ): GeminiServiceError {
   if (error instanceof GeminiServiceError) {
     return error;
   }
 
-  if (signal?.aborted) {
+  if (timeoutTriggered) {
+    return new GeminiServiceError(
+      "TIMEOUT",
+      `${agentLabel} timed out waiting for Gemini. Please try again.`,
+      504
+    );
+  }
+
+  if (parentSignal?.aborted) {
     return new GeminiServiceError(
       "CANCELLED",
       "Plan generation was cancelled.",
@@ -206,6 +249,18 @@ export async function callStructuredAgent<T>(
   const { apiKey, model } = getGeminiConfig();
   const ai = new GoogleGenAI({ apiKey });
   const jsonSchema = buildGeminiJsonSchema(schema);
+  const thinkingLevel = getThinkingLevelForModel(model);
+
+  const timeoutController = new AbortController();
+  let timeoutTriggered = false;
+  const timer = setTimeout(() => {
+    timeoutTriggered = true;
+    timeoutController.abort(new Error(`${agentLabel} timed out.`));
+  }, timeoutMs);
+
+  const combinedSignal = signal
+    ? AbortSignal.any([signal, timeoutController.signal])
+    : timeoutController.signal;
 
   let rawText = "";
   try {
@@ -221,14 +276,14 @@ export async function callStructuredAgent<T>(
         },
         generation_config: {
           max_output_tokens: maxOutputTokens,
+          thinking_level: thinkingLevel,
           thinking_summaries: "none",
         },
         store: false,
       },
       {
         retries: { strategy: "none" },
-        timeout_ms: timeoutMs,
-        signal,
+        signal: combinedSignal,
       }
     );
 
@@ -250,7 +305,9 @@ export async function callStructuredAgent<T>(
 
     rawText = extractInteractionText(interaction);
   } catch (error) {
-    throw classifySdkError(error, agentLabel, signal);
+    throw classifySdkError(error, agentLabel, signal, timeoutTriggered);
+  } finally {
+    clearTimeout(timer);
   }
 
   if (!rawText) {
